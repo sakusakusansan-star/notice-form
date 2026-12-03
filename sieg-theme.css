@@ -240,3 +240,15 @@ body.has-actionbar.has-tabbar { padding-bottom: calc(24px + var(--sg-actionbar-h
 [data-carrier="docomo"].sg-carrier-on { background: var(--sg-docomo) !important; border-color: var(--sg-docomo) !important; color: #fff !important; }
 [data-carrier="au"].sg-carrier-on { background: var(--sg-au) !important; border-color: var(--sg-au) !important; color: #fff !important; }
 [data-carrier="softbank"].sg-carrier-on { background: var(--sg-softbank) !important; border-color: var(--sg-softbank) !important; color: #fff !important; }
+
+/* 説明は1行だけ見せて、くわしくは「？」で開く（<details class="sg-tip"><summary>短い文</summary><div>くわしく</div></details>）
+   書体・色・余白は外側の説明の決まり（.snote・.hint など）をそのまま使う */
+details.sg-tip > summary { list-style: none; cursor: pointer; }
+details.sg-tip > summary::-webkit-details-marker { display: none; }
+details.sg-tip > summary::after {
+  content: "?"; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 6px; vertical-align: 1px;
+  border: 1px solid currentColor; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 1; opacity: .7;
+}
+details.sg-tip[open] > summary::after { content: "×"; }
+details.sg-tip > summary:focus-visible { outline: 2px solid var(--sg-primary); outline-offset: 2px; border-radius: 4px; }
+details.sg-tip > div { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--sg-hair2); font-weight: 400; line-height: 1.7; }
