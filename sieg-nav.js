@@ -51,7 +51,7 @@
     '.sieg-back{display:flex;align-items:center;max-width:640px;margin:0 auto;' +
     'padding:10px 16px 2px;box-sizing:border-box}' +
     '.sieg-back a{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 14px 0 10px;' +
-    'border-radius:999px;font:700 14px/1 var(--sg-font,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif);' +
+    'border-radius:999px;font:700 14px/1 var(--sg-font,-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Sans",sans-serif);' +
     'letter-spacing:.02em;text-decoration:none;color:var(--sg-ink,#0E1A2C);' +
     'background:var(--sg-surface,#fff);box-shadow:var(--sg-lift,0 1px 3px rgba(14,26,44,.12));' +
     'border:1px solid var(--sg-hair,transparent);-webkit-tap-highlight-color:transparent}' +
@@ -106,12 +106,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', backBar);
   else backBar();
 
-  /* 数字だけの書体（件数・金額の大きい数字）。数字と記号だけ取り寄せるので小さい。待たずに画面を出す */
+  /* 書体（Noto Sans JP）。sieg-theme.css を読んでいない画面のために、ここでも取り寄せる。待たずに画面を出す */
   (function numFont() {
-    if (document.querySelector('link[data-sg-num]') || /Barlow\+Condensed/.test(Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.href; }).join(' '))) return;
+    if (document.querySelector('link[data-sg-num]') || /Noto\+Sans\+JP/.test(Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.href; }).join(' '))) return;
     var l = document.createElement('link');
     l.rel = 'stylesheet'; l.setAttribute('data-sg-num', '');
-    l.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&text=0123456789%2C.%2B-%2F%C2%A5&display=swap';
+    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
     (document.head || document.documentElement).appendChild(l);
   })();
 
@@ -138,13 +138,13 @@
     '.sgx-bg{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:var(--sg-scrim,rgba(8,13,21,.42));' +
     'opacity:0;transition:opacity .16s}.sgx-bg.on{opacity:1}' +
     '.sgx-sheet{width:100%;max-width:560px;max-height:86vh;overflow:auto;box-sizing:border-box;background:var(--sg-surface,#fff);color:var(--sg-ink,#0E1A2C);' +
-    'border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font-family:var(--sg-font,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif);' +
+    'border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font-family:var(--sg-font,-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Sans",sans-serif);' +
     'transform:translateY(24px);transition:transform .2s cubic-bezier(.2,.8,.2,1)}.sgx-bg.on .sgx-sheet{transform:none}' +
     '@media (min-width:600px){.sgx-bg{align-items:center}.sgx-sheet{border-radius:20px;max-width:440px}}' +
-    '.sgx-sheet h2{margin:0 0 6px;font-size:17px;font-weight:900;line-height:1.45;letter-spacing:.02em}' +
+    '.sgx-sheet h2{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:.02em}' +
     '.sgx-sheet p{margin:0;font-size:14px;line-height:1.7;color:var(--sg-ink2,#3E4A5B);white-space:pre-line;overflow-wrap:anywhere}' +
     '.sgx-btns{display:flex;gap:8px;margin-top:16px}.sgx-btns.col{flex-direction:column}' +
-    '.sgx-btns button,.sgx-btns a{flex:1;min-height:50px;border:0;border-radius:14px;font:800 15px/1.2 var(--sg-font,inherit);letter-spacing:.03em;cursor:pointer;' +
+    '.sgx-btns button,.sgx-btns a{flex:1;min-height:50px;border:0;border-radius:10px;font:700 15px/1.2 var(--sg-font,inherit);letter-spacing:.03em;cursor:pointer;' +
     'display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;padding:0 12px;-webkit-tap-highlight-color:transparent;' +
     'background:var(--sg-sunk,#F4F6F8);color:var(--sg-ink,#0E1A2C)}' +
     '.sgx-btns .pri{background:var(--sg-primary,#0E1A2C);color:var(--sg-on-primary,#fff)}' +
@@ -152,17 +152,17 @@
     '.sgx-btns button:active,.sgx-btns a:active{filter:brightness(.92)}' +
     '.sgx-names{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
     '.sgx-names button{min-height:46px;padding:0 18px;border:2px solid var(--sg-hair,#E3E6EA);border-radius:12px;background:var(--sg-surface,#fff);color:var(--sg-ink,#0E1A2C);' +
-    'font:800 15px/1 var(--sg-font,inherit);cursor:pointer}' +
+    'font:700 15px/1 var(--sg-font,inherit);cursor:pointer}' +
     '.sgx-names button[aria-pressed="true"]{border-color:var(--sg-primary,#0E1A2C);background:var(--sg-primary,#0E1A2C);color:var(--sg-on-primary,#fff)}' +
     '.sgx-mark{width:52px;height:52px;border-radius:50%;margin:2px auto 12px;display:grid;place-items:center;background:var(--sg-green-tint,#E6F0EA);color:var(--sg-green,#1B6541)}' +
     '.sgx-mark svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
     '.sgx-done h2,.sgx-done p{text-align:center}' +
     '.sgx-toast{position:fixed;left:50%;z-index:190;transform:translate(-50%,12px);width:max-content;max-width:min(528px,calc(100vw - 24px));box-sizing:border-box;' +
     'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--sg-ink,#0E1A2C);color:var(--sg-bg,#fff);' +
-    'font:700 14px/1.5 var(--sg-font,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif);box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .18s,transform .18s}' +
+    'font:700 14px/1.5 var(--sg-font,-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Sans",sans-serif);box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .18s,transform .18s}' +
     '.sgx-toast.on{opacity:1;transform:translate(-50%,0)}.sgx-toast.ng{background:var(--sg-red,#AE2B24);color:#fff}' +
     '.sgx-toast span{min-width:0;overflow-wrap:anywhere}' +
-    '.sgx-toast button{flex:none;border:0;background:none;color:inherit;font:900 14px/1 var(--sg-font,inherit);text-decoration:underline;text-underline-offset:3px;padding:8px 2px;cursor:pointer}' +
+    '.sgx-toast button{flex:none;border:0;background:none;color:inherit;font:700 14px/1 var(--sg-font,inherit);text-decoration:underline;text-underline-offset:3px;padding:8px 2px;cursor:pointer}' +
     '.sgx-gone{display:none !important}' +
     '@media (prefers-reduced-motion:reduce){.sgx-bg,.sgx-sheet,.sgx-toast{transition:none}}';
   var uiReady = false;
@@ -204,7 +204,7 @@
     });
   }
   function textBlock(title, message) {
-    return (title ? '<h2>' + esc(title) + '</h2>' : '') + (message ? (title ? '<p>' : '<h2 style="font-weight:800;font-size:16px;white-space:pre-line">') + esc(message) + (title ? '</p>' : '</h2>') : '');
+    return (title ? '<h2>' + esc(title) + '</h2>' : '') + (message ? (title ? '<p>' : '<h2 style="font-weight:700;font-size:16px;white-space:pre-line">') + esc(message) + (title ? '</p>' : '</h2>') : '');
   }
   function confirmSheet(message, o) {
     o = o || {};

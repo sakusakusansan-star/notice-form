@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
 /* ═══════════════════════════════════════════════════════════════
    sieg-theme.css — Sieg 業務ポータルと各ツールで共通の見た目
 
@@ -26,7 +27,7 @@
   --sg-hair: #E3E6EA; --sg-hair2: #ECEEF1;
   --sg-primary: #1F3A5F; --sg-on-primary: #FFFFFF;   /* ロゴの紺（トップ・獲得報告と同じ） */
   --sg-docomo: #CC0033; --sg-au: #EB5505; --sg-softbank: #5F6670;   /* キャリア色（キャリアの見分けにだけ使う） */
-  --sg-num: "Barlow Condensed", "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, sans-serif;   /* 数字だけの書体（sieg-nav.js が読み込む） */
+  --sg-num: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;   /* 数字も本文と同じ書体（字幅をそろえて使う） */
   --sg-amber: #A06400; --sg-amber-tint: #FAF0DF;
   --sg-red: #AE2B24;   --sg-red-tint: #F9EAE8;
   --sg-blue: #294780;  --sg-blue-tint: #E9EEF6;
@@ -34,9 +35,9 @@
   --sg-green: #1B6541; --sg-green-tint: #E6F0EA;
   --sg-sun: #B3261E; --sg-sat: #1F5FB0;
   --sg-scrim: rgba(8,13,21,.42);
-  --sg-lift: 0 1px 1px rgba(14,26,44,.035), 0 5px 16px rgba(14,26,44,.05);
-  --sg-r: 18px; --sg-r-sm: 12px;
-  --sg-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --sg-lift: 0 0 0 1px rgba(14,26,44,.07);   /* 影ではなく細い線 */
+  --sg-r: 12px; --sg-r-sm: 10px;
+  --sg-font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -52,7 +53,7 @@
     --sg-green: #5FC48C; --sg-green-tint: #152621;
     --sg-sun: #F07B6F; --sg-sat: #84A9E3;
     --sg-scrim: rgba(0,0,0,.6);
-    --sg-lift: none;
+    --sg-lift: 0 0 0 1px rgba(255,255,255,.07);
     color-scheme: dark;
   }
 }
@@ -63,7 +64,8 @@ body {
   color: var(--sg-ink);
   font-family: var(--sg-font);
   font-feature-settings: "palt";
-  letter-spacing: .012em;
+  letter-spacing: .01em;
+  font-weight: 400;
 }
 :focus-visible { outline: 2px solid var(--sg-amber); outline-offset: 2px; }
 
