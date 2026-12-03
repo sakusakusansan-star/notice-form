@@ -57,7 +57,9 @@
     'border:1px solid var(--sg-hair,transparent);-webkit-tap-highlight-color:transparent}' +
     '.sieg-back a:active{opacity:.7}' +
     '.sieg-back.in-slot{max-width:none;margin:0;padding:0 0 12px}' +
-    '.sieg-back svg{width:16px;height:16px;flex:none}';
+    '.sieg-back svg{width:16px;height:16px;flex:none}' +
+    // 名前を選ぶ画面（全面）が出ているあいだも、左上から戻れるように前に出す
+    'body:has(#staff-select-screen:not(.hidden)) .sieg-back{position:fixed;top:0;left:0;right:0;z-index:1000;max-width:none;margin:0;padding:10px 16px}';
 
   function backBar() {
     if (!(cameFromPortal() || staff())) return;
@@ -77,21 +79,38 @@
       'ポータル</a>';
 
     if (slot) slot.parentNode.replaceChild(bar, slot);
-    else { document.body.insertBefore(bar, document.body.firstChild); alignBack(bar); }
+    else document.body.insertBefore(bar, document.body.firstChild);
+    alignBack(bar, !slot);
   }
 
-  // 置き場所を決めていないページ：ボタンの左端を、ツール名（.sg-head の中の文字）の左端にそろえる。
+  // どの画面でも同じ場所に出す：ボタンの上端はページの上から TOP px。
+  // 置き場所を決めていないページは、左端もツール名（.sg-head の中の文字）の左端にそろえる。
   // ページの幅は画面ごとに違う（パソコンで2列になるページもある）ので、測って合わせる
-  function alignBack(bar) {
+  var TOP = 10;
+  function firstShown(sel) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().width) return els[i];
+    return null;
+  }
+  function alignBack(bar, sideToo) {
+    var shift = 0;
     function fit() {
-      var t = document.querySelector('.sg-head .sg-eyebrow, .sg-head .sg-title') || document.querySelector('.sg-head'), a = bar.querySelector('a');
-      if (!t || !a) return;
-      var r = t.getBoundingClientRect();
-      if (!r.width) return;   // まだ出ていない（名前を選ぶ画面など）
-      bar.style.maxWidth = 'none'; bar.style.margin = '0'; bar.style.paddingRight = '0';
-      bar.style.paddingLeft = '0px';
-      var left = r.left - bar.getBoundingClientRect().left;
-      bar.style.paddingLeft = Math.max(0, Math.round(left)) + 'px';
+      var a = bar.querySelector('a');
+      if (!a || getComputedStyle(bar).position === 'fixed') return;
+      if (sideToo) {
+        var t = firstShown('.sg-head .sg-title, .sg-head h1, .sg-head');
+        if (t) {   // まだ出ていない（名前を選ぶ画面など）ときはそのまま
+          bar.style.maxWidth = 'none'; bar.style.marginLeft = '0'; bar.style.marginRight = '0'; bar.style.paddingRight = '0';
+          bar.style.paddingLeft = '0px';
+          var left = t.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+          bar.style.paddingLeft = Math.max(0, Math.round(left)) + 'px';
+        }
+      }
+      var top = a.getBoundingClientRect().top + (global.pageYOffset || 0);
+      if (!a.getBoundingClientRect().height) return;
+      shift = Math.round(shift + TOP - top);
+      if (Math.abs(shift) < 2) shift = 0;
+      bar.style.marginTop = shift + 'px';
     }
     fit();
     global.addEventListener('resize', fit);
