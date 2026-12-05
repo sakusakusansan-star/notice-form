@@ -61,6 +61,15 @@
     // 名前を選ぶ画面（全面）が出ているあいだも、左上から戻れるように前に出す
     'body:has(#staff-select-screen:not(.hidden)) .sieg-back{position:fixed;top:0;left:0;right:0;z-index:1000;max-width:none;margin:0;padding:10px 16px}';
 
+  // 戻る先：ふだんはポータル。みんなの状況（締めチェック）から開いたときは、みんなの状況へ（?back=team。見ていた月 ?ym= も渡す）。
+  // 開いたときのアドレスで決めておく（ツールがあとでアドレスを書き換えても変わらない）
+  var BACK_TO = (function () {
+    var q = new URLSearchParams(location.search), ym = q.get('ym') || '';
+    if (q.get('back') !== 'team') return { label: 'ポータル', href: PORTAL_URL };
+    return { label: 'みんなの状況', href: PORTAL_URL + 'team.html' + (/^\d{4}-\d{2}$/.test(ym) ? '?ym=' + ym : '') };
+  })();
+  function backTo() { return { label: BACK_TO.label, href: BACK_TO.href }; }
+
   function backBar() {
     if (!(cameFromPortal() || staff())) return;
     if (document.querySelector('.sieg-back')) return;
@@ -69,14 +78,15 @@
     style.textContent = CSS;
     document.head.appendChild(style);
 
+    var to = backTo();
     var slot = document.querySelector('[data-sieg-back]');
     var bar = document.createElement('nav');
     bar.className = 'sieg-back' + (slot ? ' in-slot' : '');
-    bar.setAttribute('aria-label', 'ポータルへ戻る');
+    bar.setAttribute('aria-label', to.label + 'へ戻る');
     bar.innerHTML =
-      '<a href="' + PORTAL_URL + '">' +
+      '<a href="' + to.href + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' +
-      'ポータル</a>';
+      to.label + '</a>';
 
     if (slot) slot.parentNode.replaceChild(bar, slot);
     else document.body.insertBefore(bar, document.body.firstChild);
@@ -389,7 +399,7 @@
   else watchActionbars();
 
   global.SiegNav = {
-    staff: staff, setStaff: setStaff, portalUrl: PORTAL_URL,
+    staff: staff, setStaff: setStaff, portalUrl: PORTAL_URL, backTo: backTo,
     confirm: confirmSheet, alert: alertSheet, toast: toast, undoable: undoable, flushUndo: flushUndo,
     pickName: pickName, done: done, empty: empty, watchActionbars: watchActionbars, wide: wide,
     cacheGet: cacheGet, cacheSet: cacheSet, cacheDel: cacheDel, carrierKey: carrierKey
