@@ -22,7 +22,7 @@
    ═══════════════════════════════════════════════════════════════ */
 :root {
   --sg-bg: #EFF1F4; --sg-surface: #FFFFFF; --sg-sunk: #F4F6F8;
-  --sg-ink: #0E1A2C; --sg-ink2: #3E4A5B; --sg-mute: #6B7584; --sg-faint: #9AA3AF;
+  --sg-ink: #0E1A2C; --sg-ink2: #3E4A5B; --sg-mute: #626C7A; --sg-faint: #9AA3AF;
   --sg-hair: #E3E6EA; --sg-hair2: #ECEEF1;
   --sg-primary: #1F3A5F; --sg-on-primary: #FFFFFF;   /* ロゴの紺（トップ・獲得報告と同じ） */
   --sg-docomo: #CC0033; --sg-au: #EB5505; --sg-softbank: #5F6670;   /* キャリア色（キャリアの見分けにだけ使う） */
@@ -84,7 +84,7 @@ body {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 3px 0; border: none; background: none; cursor: pointer;
   font: 800 10.5px/1.2 var(--sg-font); letter-spacing: .05em;
-  color: var(--sg-faint); transition: color .18s;
+  color: var(--sg-mute); transition: color .18s;
 }
 .sg-tab svg {
   width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none;
@@ -145,6 +145,8 @@ body {
 .sg-actionbar > * { display: block; width: 100%; max-width: calc(var(--sg-page-w) - 32px); margin: 0 auto; }
 .sg-actionbar[hidden], .sg-actionbar > [hidden] { display: none; }
 .has-tabbar .sg-actionbar { bottom: var(--sg-tabbar-h); padding-bottom: 10px; border-top: 1px solid var(--sg-hair); }
+/* 広い画面では、下のタブと同じ幅にそろえる（帯だけが画面いっぱいに伸びて、タブとずれて見えないように） */
+.has-tabbar .sg-actionbar { max-width: var(--sg-page-w); margin-left: auto; margin-right: auto; }
 body.has-actionbar { padding-bottom: calc(24px + var(--sg-actionbar-h)) !important; }
 body.has-actionbar.has-tabbar { padding-bottom: calc(24px + var(--sg-actionbar-h) + var(--sg-tabbar-h)) !important; }
 .sg-primary {
@@ -250,3 +252,6 @@ details.sg-tip > summary::after {
 details.sg-tip[open] > summary::after { content: "×"; }
 details.sg-tip > summary:focus-visible { outline: 2px solid var(--sg-primary); outline-offset: 2px; border-radius: 4px; }
 details.sg-tip > div { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--sg-hair2); font-weight: 400; line-height: 1.7; }
+
+/* 入力欄の例の文字（端末まかせの灰色だと、暗い画面で読みにくい） */
+::placeholder { color: var(--sg-mute); opacity: 1; }
