@@ -228,6 +228,11 @@ body.has-actionbar.has-tabbar { padding-bottom: calc(24px + var(--sg-actionbar-h
   body.sg-two [data-sg-two] > [data-sg-pair="main"] { grid-column: 1; display: block !important; }
   body.sg-two [data-sg-two] > [data-sg-pair="side"] { grid-column: 2; display: block !important; }
   [data-sg-pairtab] { display: none !important; }
+  /* 下の帯とタブは、左の入力の列と同じ幅・位置に（右の一覧にかぶらないように） */
+  body.sg-two .sg-tabbar, body.sg-two .sg-actionbar, body.sg-two [data-sg-actionbar] {
+    left: max(var(--sg-two-pad, 16px), calc(50% - var(--sg-two-max, 1080px) / 2)); right: auto; margin-left: 0; margin-right: 0; max-width: none;
+    width: calc((min(var(--sg-two-max, 1080px), 100% - 2 * var(--sg-two-pad, 16px)) - 28px) / 2); box-sizing: border-box;
+  }
 }
 
 /* ═══ 新しいデザイン（トップ・獲得報告と同じ決まり）═══
